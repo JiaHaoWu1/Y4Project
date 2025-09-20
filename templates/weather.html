@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Information</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/static/bg4.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+
+        .weather-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 320px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        .temperature {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff5733;
+        }
+
+        .humidity, .wind {
+            font-size: 18px;
+            color: #555;
+        }
+
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+        }
+
+
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="weather-container">
+        <h1>Weather in {{ city }}</h1>
+        <p class="temperature">{{ temperature }}°C</p>
+        <p class="humidity">Humidity: {{ humidity }}%</p>
+        <p class="wind">Wind Speed: {{ wind_speed }} kph</p>
+    </div>
+
+    <div class="chart-container">
+        <h2>Weather Trends</h2>
+        <img src="{{ url_for('static', filename=chart_path) }}" alt="Weather Trends in {{ city }}" style="width: 100%;">
+    </div>
+
+    <a href="{{ url_for('detailed_weather', city=city) }}" class="btn">
+    View Detailed Weather Trends
+</a>
+
+</body>
+</html>

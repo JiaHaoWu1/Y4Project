@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Weather</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-image: url('/static/background.jpg');
+            background-size: cover;
+            background-position: center center;
+
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .container {
+            margin-top: 100px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Check Weather</h1>
+    <p>Please select a city:</p>
+    <form id="weather-form">
+        <select id="city-select">
+            <option value="Dublin">Dublin</option>
+            <option value="Athlone">Athlone</option>
+            <option value="London">London</option>
+            <option value="New York">New York</option>
+            <option value="Beijing">Beijing</option>
+        </select>
+        <br><br>
+        <button type="submit">Check Weather</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("weather-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        let city = document.getElementById("city-select").value;
+        window.location.href = "/weather/" + city;
+    });
+</script>
+</body>
+</html>
